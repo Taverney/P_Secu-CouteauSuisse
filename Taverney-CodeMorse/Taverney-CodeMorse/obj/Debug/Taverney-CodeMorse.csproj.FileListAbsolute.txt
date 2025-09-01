@@ -1,0 +1,8 @@
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\obj\Debug\Taverney-CodeMorse.csproj.AssemblyReference.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\obj\Debug\Taverney-CodeMorse.csproj.SuggestedBindingRedirects.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\obj\Debug\Taverney-CodeMorse.csproj.CoreCompileInputs.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\bin\Debug\Taverney-CodeMorse.exe.config
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\bin\Debug\Taverney-CodeMorse.exe
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\bin\Debug\Taverney-CodeMorse.pdb
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\obj\Debug\Taverney-CodeMorse.exe
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CodeMorse\Taverney-CodeMorse\obj\Debug\Taverney-CodeMorse.pdb
