@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 
@@ -24,7 +25,7 @@ namespace Taverney_CodeMorse
                 {'i', ".."}, {'j', ".---"}, {'k', "-.-"}, {'l', ".-.."}, {'m', "--"}, {'n', "-."}, {'o', "---"}, {'p', ".--."},
                 {'q', "--.-"}, {'r', ".-."}, {'s', "..."}, {'t', "-"}, {'u', "..-"}, {'v', "...-"}, {'w', ".--"}, {'x', "-..-"},
                 {'y', "-.--"}, {'z', "--.."}, {'0', "-----"}, {'1', ".----"}, {'2', "..---"}, {'3', "...--"}, {'4', "....-"}, {'5', "....."},
-                {'6', "-...."}, {'7', "--..."}, {'8', "---.."}, {'9', "----."}, {' ', " // "}
+                {'6', "-...."}, {'7', "--..."}, {'8', "---.."}, {'9', "----."}, {' ', " / "}
             };
             
             Console.ForegroundColor = ConsoleColor.White;
@@ -44,6 +45,8 @@ namespace Taverney_CodeMorse
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write("Traduction : "); Console.ForegroundColor = ConsoleColor.Green;
 
+            string Result = "";
+
             for (int i = 0; i < Usertext.Length; i++) {
                 bool lastChar = i == Usertext.Length - 1;
                 char character = Usertext.ToLower()[i];
@@ -52,11 +55,33 @@ namespace Taverney_CodeMorse
                     nextCharacter = Usertext.ToLower()[i + 1];
                 }
 
+                Result += MorseDictionary[character];
+
                 Console.Write(MorseDictionary[character]);
 
                 if (character != ' ' && !lastChar && (nextCharacter != null && nextCharacter != ' '))
                 {
-                    Console.Write(" / ");
+                    Console.Write(" ");
+                    Result += " ";
+                }
+
+            }
+
+            foreach (char Symbol in Result) {
+
+                if (Symbol == '.')
+                {
+                    Console.Beep(550, 150);
+                }
+
+                if (Symbol == '-')
+                {
+                    Console.Beep(550, 500);
+                }
+
+                if (Symbol == ' ')
+                {
+                    Thread.Sleep(1000);
                 }
 
             }
