@@ -4,10 +4,10 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A8E1220A-E7AF-4DEB-AF8C-12EF653CF325}</ProjectGuid>
+    <ProjectGuid>{E36D8717-122C-4877-8BB8-3D2F2D88A8FD}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>Taverney_CodeMorse</RootNamespace>
-    <AssemblyName>Taverney-CodeMorse</AssemblyName>
+    <RootNamespace>Taverney_CouteauSuisse</RootNamespace>
+    <AssemblyName>Taverney-CouteauSuisse</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

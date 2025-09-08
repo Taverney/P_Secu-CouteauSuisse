@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // Les informations générales relatives à un assembly dépendent de
 // l'ensemble d'attributs suivant. Changez les valeurs de ces attributs pour modifier les informations
 // associées à un assembly.
-[assembly: AssemblyTitle("Taverney-CodeMorse")]
+[assembly: AssemblyTitle("Taverney-CouteauSuisse")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("DGEP")]
-[assembly: AssemblyProduct("Taverney-CodeMorse")]
+[assembly: AssemblyProduct("Taverney-CouteauSuisse")]
 [assembly: AssemblyCopyright("Copyright © DGEP 2025")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // Le GUID suivant est pour l'ID de la typelib si ce projet est exposé à COM
-[assembly: Guid("a8e1220a-e7af-4deb-af8c-12ef653cf325")]
+[assembly: Guid("e36d8717-122c-4877-8bb8-3d2f2d88a8fd")]
 
 // Les informations de version pour un assembly se composent des quatre valeurs suivantes :
 //
