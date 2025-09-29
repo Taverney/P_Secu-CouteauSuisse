@@ -25,32 +25,28 @@ namespace Taverney_CouteauSuisse
             Console.WriteLine("-------------------");
             Console.WriteLine("1. Convertisseur de texte en code morse");
             Console.WriteLine("2. Convertisseur de bases");
-            Console.WriteLine("3. Bientôt disponible...");
+            Console.WriteLine("3. Stéganographie");
 
             ConsoleKeyInfo myKey;
 
             myKey = Console.ReadKey(true);
 
-            if (myKey.Key == ConsoleKey.D1) {
-                
+            if (myKey.Key == ConsoleKey.D1)
+            {
                 Console.Clear();
                 Console.CursorVisible = true;
                 Morse();
-            
             }
 
             if (myKey.Key == ConsoleKey.D2)
             {
-
                 Console.Clear();
-                Console.CursorVisible = true;
                 Bases();
-
             }
-
         }
 
-        static void Morse() {
+        static void Morse()
+        {
 
             Dictionary<char, string> MorseDictionary = new Dictionary<char, string> {
                 {'a', ".-"}, {'b', "-..."}, {'c', "-.-."}, {'d', "-.."}, {'e', "."}, {'f', "..-."}, {'g', "--."}, {'h', "...."},
@@ -129,32 +125,243 @@ namespace Taverney_CouteauSuisse
 
         }
 
-        static void Bases() {
+        static void Bases()
+        {
 
-            int UserNumber = Convert.ToInt32(Console.ReadLine());
-            string Result = "";
+            Console.WriteLine("=== Convertisseur de bases ===");
+            Console.WriteLine("\n\nChoisissez le type de conversion");
+            Console.WriteLine("--------------------------------");
+            Console.WriteLine("1. Décimal --> Binaire");
+            Console.WriteLine("2. Binaire --> Décimal");
+            Console.WriteLine("3. Binaire --> Octal");
+            Console.WriteLine("4. Octal --> Binaire");
+            Console.WriteLine("5. Binaire --> Hexadécimal");
+            Console.WriteLine("6. Hexadécimal --> Binaire");
 
-            do {
+            ConsoleKeyInfo baseKey;
 
-                if (UserNumber % 2 == 0)
+            baseKey = Console.ReadKey(true);
+
+            if (baseKey.Key == ConsoleKey.D1)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur décimal à binaire ===");
+                Console.Write("\nEntrez un nombre en décimal : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                int UserNumber = Convert.ToInt32(Console.ReadLine());
+                string Result = "";
+
+                do
                 {
-                    Result = "0" + Result;
-                    UserNumber = UserNumber / 2;
 
+                    if (UserNumber % 2 == 0)
+                    {
+                        Result = "0" + Result;
+                        UserNumber = UserNumber / 2;
+                    }
+
+                    else if (UserNumber % 2 != 0)
+                    {
+                        Result = "1" + Result;
+                        UserNumber = UserNumber / 2;
+                    }
+
+                } while (UserNumber != 0);
+
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result);
+                Console.ReadLine();
+            }
+
+            if (baseKey.Key == ConsoleKey.D2)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur binaire à décimal ===");
+                Console.Write("\nEntrez un nombre en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                string UserNumber = Convert.ToString(Console.ReadLine());
+                int Result = 0;
+
+                int i = 0;
+
+                foreach (char Number in UserNumber.Reverse())
+                {
+                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
+                    i++;
                 }
 
-                else if (UserNumber % 2 != 0)
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en décimal : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result.ToString());
+                Console.ReadLine();
+            }
+
+            if (baseKey.Key == ConsoleKey.D3)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur binaire à octal ===");
+                Console.Write("\nEntrez un nombre en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                string UserNumber = Convert.ToString(Console.ReadLine());
+                int Result = 0;
+                string Result2 = "";
+                int Reste = 0;
+
+                int i = 0;
+
+                foreach (char Number in UserNumber.Reverse())
                 {
-                    Result = "1" + Result;
-                    UserNumber = UserNumber / 2;
+                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
+                    i++;
                 }
 
-            } while (UserNumber != 0);
+                do
+                {
+                    Reste = Result % 8;
+                    Result = Result / 8;
+                    Result2 = Reste + Result2;
 
-            Console.WriteLine(Result);
+                } while (Result != 0);
 
-            Console.ReadLine();
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en octal : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result2.ToString());
+                Console.ReadLine();
+            }
 
+            if (baseKey.Key == ConsoleKey.D4)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur octal à binaire ===");
+                Console.Write("\nEntrez un nombre en octal : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                string UserNumber = Convert.ToString(Console.ReadLine());
+                int Result = 0;
+                string Result2 = "";
+
+                int i = 0;
+
+                foreach (char Number in UserNumber.Reverse())
+                {
+                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(8, i);
+                    i++;
+                }
+                
+                do
+                {
+
+                    if (Result % 2 == 0)
+                    {
+                        Result2 = "0" + Result2;
+                        Result = Result / 2;
+                    }
+
+                    else if (Result % 2 != 0)
+                    {
+                        Result2 = "1" + Result2;
+                        Result = Result / 2;
+                    }
+
+                } while (Result != 0);
+
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result2);
+                Console.ReadLine();
+            }
+
+            if (baseKey.Key == ConsoleKey.D5)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur binaire à hexadécimal ===");
+                Console.Write("\nEntrez un nombre en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                string UserNumber = Convert.ToString(Console.ReadLine());
+                int Result = 0;
+                string Result2 = "";
+                int Reste = 0;
+
+                int i = 0;
+
+                foreach (char Number in UserNumber.Reverse())
+                {
+                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
+                    i++;
+                }
+
+                do
+                {
+                    Reste = Result % 16;
+                    Result = Result / 16;
+                    Result2 = Reste + Result2;
+
+                } while (Result != 0);
+
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en hexadécimal : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result2.ToString());
+                Console.ReadLine();
+            }
+
+            if (baseKey.Key == ConsoleKey.D6)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Console.WriteLine("=== Convertisseur hexadécimal à binaire ===");
+                Console.Write("\nEntrez un nombre en hexadécimal : ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                string UserNumber = Convert.ToString(Console.ReadLine());
+                int Result = 0;
+                string Result2 = "";
+
+                int i = 0;
+
+                foreach (char Number in UserNumber.Reverse())
+                {
+                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(16, i);
+                    i++;
+                }
+
+                do
+                {
+
+                    if (Result % 2 == 0)
+                    {
+                        Result2 = "0" + Result2;
+                        Result = Result / 2;
+                    }
+
+                    else if (Result % 2 != 0)
+                    {
+                        Result2 = "1" + Result2;
+                        Result = Result / 2;
+                    }
+
+                } while (Result != 0);
+
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.Write("Résulat en binaire : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result2);
+                Console.ReadLine();
+            }
         }
     }
 }
