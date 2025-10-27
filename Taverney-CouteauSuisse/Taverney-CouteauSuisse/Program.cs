@@ -324,7 +324,15 @@ namespace Taverney_CouteauSuisse
 
                     if (Reste >= 10)
                     {
-                        Result2 = ((char)('A' + (Reste - 10))) + Result2;
+                        switch (Reste)
+                        {
+                            case 10: Result2 = "A" + Result2; break;
+                            case 11: Result2 = "B" + Result2; break;
+                            case 12: Result2 = "C" + Result2; break;
+                            case 13: Result2 = "D" + Result2; break;
+                            case 14: Result2 = "E" + Result2; break;
+                            case 15: Result2 = "F" + Result2; break;
+                        }
                     }
 
                     else
