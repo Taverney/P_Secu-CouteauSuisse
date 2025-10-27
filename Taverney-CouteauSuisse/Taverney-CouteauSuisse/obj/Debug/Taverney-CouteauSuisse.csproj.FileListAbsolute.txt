@@ -2,7 +2,15 @@ D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-C
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\bin\Debug\Taverney-CouteauSuisse.exe
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\bin\Debug\Taverney-CouteauSuisse.pdb
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.AssemblyReference.cache
-D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.SuggestedBindingRedirects.cache
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.CoreCompileInputs.cache
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.exe
 D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.pdb
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\bin\Debug\Taverney-CouteauSuisse.exe.config
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\bin\Debug\Taverney-CouteauSuisse.exe
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\bin\Debug\Taverney-CouteauSuisse.pdb
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.AssemblyReference.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.SuggestedBindingRedirects.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.CoreCompileInputs.cache
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.exe
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse - Copie\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.pdb
+D:\2ème année\Trimestre 1\P_Secu 114 (Rosay)\Taverney-CouteauSuisse\Taverney-CouteauSuisse\obj\Debug\Taverney-CouteauSuisse.csproj.SuggestedBindingRedirects.cache

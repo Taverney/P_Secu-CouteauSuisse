@@ -4,11 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.IO;
 
 ///ETML
 ///Auteur : Benjamin Taverney
 ///Date : 27.08.2025
-///Description : Convertisseur de texte en code morse
+///Description : Couteau suisse comprenant divers utilitaires comme un convertisseur de texte en morse, un convertisseur de bases et un outil de stéganographie
 ///
 
 namespace Taverney_CouteauSuisse
@@ -20,89 +21,93 @@ namespace Taverney_CouteauSuisse
             Console.ForegroundColor = ConsoleColor.White;
             Console.CursorVisible = false;
 
-            Console.WriteLine("=== Couteau suisse - Utilitaires ===");
+            Console.WriteLine("╔══════════════════════════════════════════════════════════╗");
+            Console.WriteLine("║          --- Couteau suisses - Utilitaires ---           ║");
+            Console.WriteLine("║              Réalisé par Benjamin Taverney               ║");
+            Console.WriteLine("╚══════════════════════════════════════════════════════════╝");
             Console.WriteLine("\n\nChoisissez un outil");
             Console.WriteLine("-------------------");
             Console.WriteLine("1. Convertisseur de texte en code morse");
             Console.WriteLine("2. Convertisseur de bases");
             Console.WriteLine("3. Stéganographie");
 
-            ConsoleKeyInfo myKey;
+            ConsoleKeyInfo choiceKey;
 
-            myKey = Console.ReadKey(true);
+            choiceKey = Console.ReadKey(true);
 
-            if (myKey.Key == ConsoleKey.D1)
+            if (choiceKey.Key == ConsoleKey.D1)
             {
                 Console.Clear();
-                Console.CursorVisible = true;
                 Morse();
             }
 
-            if (myKey.Key == ConsoleKey.D2)
+            if (choiceKey.Key == ConsoleKey.D2)
             {
                 Console.Clear();
                 Bases();
+            }
+
+            if (choiceKey.Key == ConsoleKey.D3)
+            {
+                Console.Clear();
+                Stéganographie();
             }
         }
 
         static void Morse()
         {
-
-            Dictionary<char, string> MorseDictionary = new Dictionary<char, string> {
+            Dictionary<char, string> morseDictionary = new Dictionary<char, string> {
                 {'a', ".-"}, {'b', "-..."}, {'c', "-.-."}, {'d', "-.."}, {'e', "."}, {'f', "..-."}, {'g', "--."}, {'h', "...."},
                 {'i', ".."}, {'j', ".---"}, {'k', "-.-"}, {'l', ".-.."}, {'m', "--"}, {'n', "-."}, {'o', "---"}, {'p', ".--."},
                 {'q', "--.-"}, {'r', ".-."}, {'s', "..."}, {'t', "-"}, {'u', "..-"}, {'v', "...-"}, {'w', ".--"}, {'x', "-..-"},
-                {'y', "-.--"}, {'z', "--.."}, {'0', "-----"}, {'1', ".----"}, {'2', "..---"}, {'3', "...--"}, {'4', "....-"}, {'5', "....."},
-                {'6', "-...."}, {'7', "--..."}, {'8', "---.."}, {'9', "----."}, {' ', " // "}
+                {'y', "-.--"}, {'z', "--.."}, {'0', "-----"}, {'1', ".----"}, {'2', "..---"}, {'3', "...--"}, {'4', "....-"},
+                {'5', "....."}, {'6', "-...."}, {'7', "--..."}, {'8', "---.."}, {'9', "----."}, {' ', " // "}
             };
 
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.Clear();
+            Console.CursorVisible = true;
 
-            Console.WriteLine("╔══════════════════════════════════════════════════════════╗");
-            Console.WriteLine("║      --- Convertisseur de texte en code morse ---        ║");
-            Console.WriteLine("║              Réalisé par Benjamin Taverney               ║");
-            Console.WriteLine("╚══════════════════════════════════════════════════════════╝");
+            Console.WriteLine("=== Convertisseur de texte en code morse ===");
 
-            Console.WriteLine("Veuillez entrer un mot ou une phrase à traduire en morse");
-            Console.WriteLine("Les accents ou caractères spéciaux ne sont pas prix en charge !");
+            Console.WriteLine("\n\nVeuillez entrer un mot ou une phrase à traduire en morse");
+            Console.WriteLine("Les accents ou caractères spéciaux ne sont pas pris en charge !");
 
             Console.Write("\nVotre texte : "); Console.ForegroundColor = ConsoleColor.Blue;
 
-            string UserText = Console.ReadLine();
+            string userText = Console.ReadLine();
 
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write("Traduction : "); Console.ForegroundColor = ConsoleColor.Green;
 
             string Result = "";
 
-            for (int i = 0; i < UserText.Length; i++)
+            for (int i = 0; i < userText.Length; i++)
             {
-                bool LastChar = i == UserText.Length - 1;
-                char Character = UserText.ToLower()[i];
-                char? NextCharacter = null;
-                if (!LastChar)
+                bool lastChar = i == userText.Length - 1;
+                char Character = userText.ToLower()[i];
+                char? nextCharacter = null;
+                
+                if (!lastChar)
                 {
-                    NextCharacter = UserText.ToLower()[i + 1];
+                    nextCharacter = userText.ToLower()[i + 1];
                 }
 
-                Result += MorseDictionary[Character];
+                Result += morseDictionary[Character];
 
-                Console.Write(MorseDictionary[Character]);
+                Console.Write(morseDictionary[Character]);
 
-                if (Character != ' ' && !LastChar && (NextCharacter != null && NextCharacter != ' '))
+                if (Character != ' ' && !lastChar && (nextCharacter != null && nextCharacter != ' '))
                 {
                     Console.Write(" / ");
                     Result += " / ";
                 }
-
             }
 
             foreach (char Symbol in Result)
             {
-
                 if (Symbol == '.')
                 {
-                    Console.Beep(550, 150);
+                    Console.Beep(550, 200);
                 }
 
                 if (Symbol == '-')
@@ -112,22 +117,16 @@ namespace Taverney_CouteauSuisse
 
                 if (Symbol == '/')
                 {
-                    Thread.Sleep(1000);
+                    Thread.Sleep(800);
                 }
-
             }
 
-            Console.ForegroundColor = ConsoleColor.Red;
-
-            Console.Write("\n\nAppuyez sur ENTER pour quitter...");
-
-            Console.ReadLine();
-
+            Console.WriteLine();
+            QuitterRelancer(Morse);
         }
 
         static void Bases()
         {
-
             Console.WriteLine("=== Convertisseur de bases ===");
             Console.WriteLine("\n\nChoisissez le type de conversion");
             Console.WriteLine("--------------------------------");
@@ -149,32 +148,35 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur décimal à binaire ===");
                 Console.Write("\nEntrez un nombre en décimal : ");
+                
                 Console.ForegroundColor = ConsoleColor.Blue;
-                int UserNumber = Convert.ToInt32(Console.ReadLine());
+                
+                int userNumber = Convert.ToInt32(Console.ReadLine());
                 string Result = "";
 
                 do
                 {
-
-                    if (UserNumber % 2 == 0)
+                    if (userNumber % 2 == 0)
                     {
                         Result = "0" + Result;
-                        UserNumber = UserNumber / 2;
+                        userNumber = userNumber / 2;
                     }
 
-                    else if (UserNumber % 2 != 0)
+                    else if (userNumber % 2 != 0)
                     {
                         Result = "1" + Result;
-                        UserNumber = UserNumber / 2;
+                        userNumber = userNumber / 2;
                     }
 
-                } while (UserNumber != 0);
+                } while (userNumber != 0);
 
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.Write("Résulat en binaire : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result);
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
             }
 
             if (baseKey.Key == ConsoleKey.D2)
@@ -184,13 +186,15 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur binaire à décimal ===");
                 Console.Write("\nEntrez un nombre en binaire : ");
+                
                 Console.ForegroundColor = ConsoleColor.Blue;
-                string UserNumber = Convert.ToString(Console.ReadLine());
+                
+                string userNumber = Convert.ToString(Console.ReadLine());
                 int Result = 0;
 
                 int i = 0;
 
-                foreach (char Number in UserNumber.Reverse())
+                foreach (char Number in userNumber.Reverse())
                 {
                     Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
                     i++;
@@ -200,7 +204,9 @@ namespace Taverney_CouteauSuisse
                 Console.Write("Résulat en décimal : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result.ToString());
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
             }
 
             if (baseKey.Key == ConsoleKey.D3)
@@ -210,15 +216,17 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur binaire à octal ===");
                 Console.Write("\nEntrez un nombre en binaire : ");
+                
                 Console.ForegroundColor = ConsoleColor.Blue;
-                string UserNumber = Convert.ToString(Console.ReadLine());
+                
+                string userNumber = Convert.ToString(Console.ReadLine());
                 int Result = 0;
                 string Result2 = "";
                 int Reste = 0;
 
                 int i = 0;
 
-                foreach (char Number in UserNumber.Reverse())
+                foreach (char Number in userNumber.Reverse())
                 {
                     Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
                     i++;
@@ -236,7 +244,9 @@ namespace Taverney_CouteauSuisse
                 Console.Write("Résulat en octal : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result2.ToString());
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
             }
 
             if (baseKey.Key == ConsoleKey.D4)
@@ -246,14 +256,15 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur octal à binaire ===");
                 Console.Write("\nEntrez un nombre en octal : ");
+                
                 Console.ForegroundColor = ConsoleColor.Blue;
-                string UserNumber = Convert.ToString(Console.ReadLine());
+                
+                string userNumber = Convert.ToString(Console.ReadLine());
                 int Result = 0;
                 string Result2 = "";
-
                 int i = 0;
 
-                foreach (char Number in UserNumber.Reverse())
+                foreach (char Number in userNumber.Reverse())
                 {
                     Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(8, i);
                     i++;
@@ -261,7 +272,6 @@ namespace Taverney_CouteauSuisse
                 
                 do
                 {
-
                     if (Result % 2 == 0)
                     {
                         Result2 = "0" + Result2;
@@ -280,7 +290,9 @@ namespace Taverney_CouteauSuisse
                 Console.Write("Résulat en binaire : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result2);
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
             }
 
             if (baseKey.Key == ConsoleKey.D5)
@@ -290,15 +302,16 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur binaire à hexadécimal ===");
                 Console.Write("\nEntrez un nombre en binaire : ");
+
                 Console.ForegroundColor = ConsoleColor.Blue;
-                string UserNumber = Convert.ToString(Console.ReadLine());
+
+                string userNumber = Convert.ToString(Console.ReadLine());
                 int Result = 0;
                 string Result2 = "";
                 int Reste = 0;
-
                 int i = 0;
 
-                foreach (char Number in UserNumber.Reverse())
+                foreach (char Number in userNumber.Reverse())
                 {
                     Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(2, i);
                     i++;
@@ -308,7 +321,16 @@ namespace Taverney_CouteauSuisse
                 {
                     Reste = Result % 16;
                     Result = Result / 16;
-                    Result2 = Reste + Result2;
+
+                    if (Reste >= 10)
+                    {
+                        Result2 = ((char)('A' + (Reste - 10))) + Result2;
+                    }
+
+                    else
+                    {
+                        Result2 = Reste + Result2;
+                    }
 
                 } while (Result != 0);
 
@@ -316,7 +338,9 @@ namespace Taverney_CouteauSuisse
                 Console.Write("Résulat en hexadécimal : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result2.ToString());
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
             }
 
             if (baseKey.Key == ConsoleKey.D6)
@@ -326,29 +350,49 @@ namespace Taverney_CouteauSuisse
 
                 Console.WriteLine("=== Convertisseur hexadécimal à binaire ===");
                 Console.Write("\nEntrez un nombre en hexadécimal : ");
+
                 Console.ForegroundColor = ConsoleColor.Blue;
-                string UserNumber = Convert.ToString(Console.ReadLine());
+
+                string userNumber = Console.ReadLine().ToUpper();
                 int Result = 0;
                 string Result2 = "";
-
                 int i = 0;
 
-                foreach (char Number in UserNumber.Reverse())
+                foreach (char Number in userNumber.Reverse())
                 {
-                    Result += Int32.Parse(Number.ToString()) * (int)Math.Pow(16, i);
+                    int Value = 0;
+
+                    if (char.IsDigit(Number))
+                    {
+                        Value = Int32.Parse(Number.ToString());
+                    }
+
+                    else
+                    {
+                        switch (Number)
+                        {
+                            case 'A': Value = 10; break;
+                            case 'B': Value = 11; break;
+                            case 'C': Value = 12; break;
+                            case 'D': Value = 13; break;
+                            case 'E': Value = 14; break;
+                            case 'F': Value = 15; break;
+                        }
+                    }
+
+                    Result += Value * (int)Math.Pow(16, i);
                     i++;
                 }
 
                 do
                 {
-
                     if (Result % 2 == 0)
                     {
                         Result2 = "0" + Result2;
                         Result = Result / 2;
                     }
 
-                    else if (Result % 2 != 0)
+                    else
                     {
                         Result2 = "1" + Result2;
                         Result = Result / 2;
@@ -357,10 +401,279 @@ namespace Taverney_CouteauSuisse
                 } while (Result != 0);
 
                 Console.ForegroundColor = ConsoleColor.White;
-                Console.Write("Résulat en binaire : ");
+                Console.Write("Résultat en binaire : ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.Write(Result2);
-                Console.ReadLine();
+
+                Console.WriteLine();
+                QuitterRelancer(Bases);
+            }
+        }
+
+        static void Stéganographie()
+        {
+            Console.WriteLine("=== Stéganographie ===");
+            Console.WriteLine("\n\nChoisissez un outil");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("1. Encoder (Cacher un message)");
+            Console.WriteLine("2. Décoder (Extraire un message caché)");
+
+            ConsoleKeyInfo steganoKey;
+
+            steganoKey = Console.ReadKey(true);
+
+            if (steganoKey.Key == ConsoleKey.D1)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Dictionary<char, string> morseDictionary = new Dictionary<char, string> {
+                {'a', ".-"}, {'b', "-..."}, {'c', "-.-."}, {'d', "-.."}, {'e', "."}, {'f', "..-."}, {'g', "--."}, {'h', "...."},
+                {'i', ".."}, {'j', ".---"}, {'k', "-.-"}, {'l', ".-.."}, {'m', "--"}, {'n', "-."}, {'o', "---"}, {'p', ".--."},
+                {'q', "--.-"}, {'r', ".-."}, {'s', "..."}, {'t', "-"}, {'u', "..-"}, {'v', "...-"}, {'w', ".--"}, {'x', "-..-"},
+                {'y', "-.--"}, {'z', "--.."}, {'0', "-----"}, {'1', ".----"}, {'2', "..---"}, {'3', "...--"}, {'4', "....-"},
+                {'5', "....."}, {'6', "-...."}, {'7', "--..."}, {'8', "---.."}, {'9', "----."}, {' ', "/"}
+                };
+
+                string filePath = "C:/Users/Benjamin Taverney/Desktop/stegano.txt";
+                string Result = "";
+
+                Console.WriteLine("=== Encoder du texte ===");
+
+                string textePorteur = "";
+
+                do
+                {
+                    Console.Write("\nEntrez un texte porteur : ");
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    textePorteur = Console.ReadLine();
+                    Console.ForegroundColor = ConsoleColor.White;
+
+                    if (string.IsNullOrWhiteSpace(textePorteur))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nAttention, le texte porteur ne peut pas être vide ! Veuillez réessayer...");
+                        Console.ForegroundColor = ConsoleColor.White;
+                    }
+                } while (string.IsNullOrWhiteSpace(textePorteur));
+
+
+                string secretText = "";
+
+                do
+                {
+                    Console.Write("Entrez le message secret : ");
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    secretText = Console.ReadLine();
+                    Console.ForegroundColor = ConsoleColor.White;
+
+                    if (string.IsNullOrWhiteSpace(secretText))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nAttention, vous devez spécifier un message secret ! Veuillez réessayer...\n");
+                        Console.ForegroundColor = ConsoleColor.White;
+                    }
+                } while (string.IsNullOrWhiteSpace(secretText));
+
+                for (int i = 0; i < secretText.Length; i++)
+                {
+                    bool lastChar = i == secretText.Length - 1;
+                    char Character = secretText.ToLower()[i];
+                    char? nextCharacter = null;
+                    if (!lastChar)
+                    {
+                        nextCharacter = secretText.ToLower()[i + 1];
+                    }
+
+                    Result += morseDictionary[Character];
+
+                    if (Character != ' ' && !lastChar && (nextCharacter != null && nextCharacter != ' '))
+                    {
+                        Console.Write(" ");
+                        Result += " ";
+                    }
+                }
+
+                string Result2 = "";
+
+                foreach (char character in Result)
+                {
+                    if (character == '.')
+                    {
+                        Result2 += "\u200B";
+                    }
+
+                    else if (character == '-')
+                    {
+                        Result2 += "\u200C";
+                    }
+
+                    else if (character == ' ')
+                    {
+                        Result2 += "\u200D";
+                    }
+
+                    else if (character == '/')
+                    {
+                        Result2 += "\u2060";
+                    }
+                }
+
+                string Result3 = "";
+                int Position = 0;
+                
+                for (int i = 0; i < textePorteur.Length; i++)
+                {
+                    Result3 += textePorteur[i];
+
+                    if (Position < Result2.Length)
+                    {
+                        Result3 += Result2[Position];
+                        Position++;
+                    }
+                }
+
+                if (Position < Result2.Length)
+                {
+                    Result3 += Result2.Substring(Position);
+                }
+
+                File.WriteAllText(filePath, Result3);
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write("\nLe fichier stegano.txt a correctement été créé !");
+                Console.ForegroundColor = ConsoleColor.White;
+
+                Console.WriteLine();
+                QuitterRelancer(Stéganographie);
+            }
+
+            if (steganoKey.Key == ConsoleKey.D2)
+            {
+                Console.Clear();
+                Console.CursorVisible = true;
+
+                Dictionary<string, char> morseDictionary = new Dictionary<string, char> {
+                    {".-", 'a'}, {"-...", 'b'}, {"-.-.", 'c'}, {"-..", 'd'}, {".", 'e'}, {"..-.", 'f'}, {"--.", 'g'}, {"....", 'h'},
+                    {"..", 'i'}, {".---", 'j'}, {"-.-", 'k'}, {".-..", 'l'}, {"--", 'm'}, {"-.", 'n'}, {"---", 'o'}, {".--.", 'p'},
+                    {"--.-", 'q'}, {".-.", 'r'}, {"...", 's'}, {"-", 't'}, {"..-", 'u'}, {"...-", 'v'}, {".--", 'w'}, {"-..-", 'x'},
+                    {"-.--", 'y'}, {"--..", 'z'}, {"-----", '0'}, {".----", '1'}, {"..---", '2'}, {"...--", '3'}, {"....-", '4'},
+                    {".....", '5'}, {"-....", '6'}, {"--...", '7'}, {"---..", '8'}, {"----.", '9'}, {"/", ' '}
+                };
+
+                Console.WriteLine("=== Décoder un message caché ===");
+
+                string filePath = "";
+
+                do
+                {
+                    Console.Write("\nEntrez le chemin du fichier contenant le message secret : ");
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    filePath = Console.ReadLine();
+                    Console.ForegroundColor = ConsoleColor.White;
+
+                    if (string.IsNullOrWhiteSpace(filePath))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nVeuillez spécifier un chemin pour continuer !");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        continue;
+                    }
+
+                    if (!File.Exists(filePath))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nFichier introuvable ! Veuillez vérifier le chemin et réessayer...");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        filePath = "";
+                    }
+
+                } while (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath));
+
+                string Result = "";
+
+                foreach (char Character in File.ReadAllText(filePath))
+                {
+                    if (Character == '\u200B')
+                    {
+                        Result += ".";
+                    }
+
+                    else if (Character == '\u200C')
+                    {
+                        Result += "-";
+                    }
+
+                    else if (Character == '\u200D')
+                    {
+                        Result += " ";
+                    }
+
+                    else if (Character == '\u2060')
+                    {
+                        Result += "/";
+                    }
+                }
+
+                string Result2 = "";
+                string[] motsMorse = Result.Split('/');
+                
+                foreach (string mot in motsMorse)
+                {
+                    string[] lettresMorse = mot.Trim().Split(' ');
+                    
+                    foreach (string lettre in lettresMorse)
+                    {
+                        if (morseDictionary.ContainsKey(lettre))
+                            Result2 += morseDictionary[lettre];
+                    }
+
+                    Result2 += " ";
+                }
+
+                Console.Write("Message caché : ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write(Result2.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+
+                Console.WriteLine();
+                QuitterRelancer(Stéganographie);
+            }
+        }
+
+        static void QuitterRelancer (Action relaunchTool)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("\nESC --> Quitter le couteau suisse");
+            Console.WriteLine("ESPACE --> Relancer l'outil");
+            Console.WriteLine("ENTER --> Retourner au menu principal du couteau suisse");
+
+            Console.CursorVisible = false;
+            Console.ForegroundColor = ConsoleColor.White;
+
+            ConsoleKeyInfo endKey;
+            endKey = Console.ReadKey(true);
+
+            if (endKey.Key == ConsoleKey.Escape)
+            {
+                Environment.Exit(0);
+            }
+
+            else if (endKey.Key == ConsoleKey.Spacebar)
+            {
+                Console.Clear();
+                relaunchTool();
+            }
+
+            else if (endKey.Key == ConsoleKey.Enter)
+            {
+                Console.Clear();
+                Main(null);
+            }
+
+            else
+            {
+                QuitterRelancer(relaunchTool);
             }
         }
     }
